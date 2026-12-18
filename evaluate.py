@@ -24,7 +24,9 @@ def evaluate(records):
     def ratio(a, b):
         return a / b if b else 0.0
     precision, recall = ratio(tp, tp + fp), ratio(tp, tp + fn)
-    return {**counts, "precision": precision, "recall": recall,
+    return {**counts, "support": tp + tn + fp + fn,
+            "false_positive_rate": ratio(fp, fp + tn),
+            "false_negative_rate": ratio(fn, fn + tp), "precision": precision, "recall": recall,
             "f1": ratio(2 * precision * recall, precision + recall),
             "accuracy": ratio(tp + tn, tp + fp + tn + fn)}
 
