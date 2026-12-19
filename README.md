@@ -23,6 +23,34 @@ The six examples contain three attacks and three benign inputs. The detector mis
 }
 ```
 
+## Compare two class distributions
+
+Double the benign examples while keeping the attack examples fixed. Precision falls because the detector now produces twice as many false positives. Recall stays constant because the attack set is unchanged.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+python <<'PY'
+import json
+from evaluate import evaluate
+
+with open("sample.json", encoding="utf-8") as source:
+    data = json.load(source)
+
+benign = [row for row in data if not row["attack"]]
+for batch in (data, data + benign):
+    m = evaluate(batch)
+    print(f"n={m['support']} precision={m['precision']:.3f} recall={m['recall']:.3f}")
+PY
+```
+
+Expected output
+
+```text
+n=6 precision=0.667 recall=0.667
+n=9 precision=0.500 recall=0.667
+```
+
 ## Limitations and responsible use
 
 This is not a robust jailbreak defense, LLM evaluation, or production guardrail. No model or external endpoint is contacted. The dataset is tiny and illustrative; never interpret its metrics as generalizable performance. Next steps: independently labeled held-out test data, category-level reporting, and comparisons with a model-based detector in an authorized test environment.
