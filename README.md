@@ -1,5 +1,21 @@
 # AI Safety Evaluator
 
+[Explore the interactive comparison](https://vedkolambkarterna-ops.github.io/ai.html) · [Sample results](results.json)
+
+## Why can precision fall while recall holds steady?
+
+The balanced sample has two true positives and one false positive. Giving each benign example nine times the weight turns that one error into nine. Precision falls from 66.7% to 18.2%, while recall stays at 66.7%.
+
+```mermaid
+flowchart TD
+    A["Labeled examples"] --> B["Score phrase matches"]
+    B --> C["Compute metrics"]
+```
+
+With Python 3.10+ and the standard library, run `python scenarios.py` from the repository root to reproduce the comparison. Run `python -m unittest -v` to check the results.
+
+The weighted rows repeat the original examples. They illustrate the effect of class balance and provide no additional independent evidence about performance.
+
 A small offline benchmark for a rule-based prompt-injection indicator detector. It computes a confusion matrix, precision, recall, F1 and accuracy on labeled synthetic inputs.
 
 ## Run
